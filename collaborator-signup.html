@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collaborator Registration - Maharashtra Travel Community</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/user-login.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="signup-container">
+            <div class="logo">
+                <h1>Collaborator Registration</h1>
+                <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back</a>
+            </div>
+            
+            <!-- Terms & Conditions Section -->
+            <div class="terms-section">
+                <h2>Terms & Conditions</h2>
+                <div class="terms-content">
+                    <h3>1. Eligibility</h3>
+                    <p>To become a collaborator, you must be:</p>
+                    <ul>
+                        <li>A registered travel agency, tour operator, or independent planner</li>
+                        <li>Have valid business registration documents</li>
+                        <li>Provide valid identification (Aadhar Card)</li>
+                    </ul>
+
+                    <h3>2. Responsibilities</h3>
+                    <ul>
+                        <li>Maintain accurate and up-to-date business information</li>
+                        <li>Provide quality travel services to users</li>
+                        <li>Respond to user inquiries promptly</li>
+                        <li>Follow platform guidelines for event creation and management</li>
+                    </ul>
+
+                    <h3>3. Verification Process</h3>
+                    <ul>
+                        <li>Submit required documentation for verification</li>
+                        <li>Complete profile information accurately</li>
+                        <li>Wait for admin approval before accessing full features</li>
+                    </ul>
+
+                    <h3>4. Code of Conduct</h3>
+                    <ul>
+                        <li>Maintain professional behavior with users</li>
+                        <li>Provide accurate event descriptions and pricing</li>
+                        <li>Follow safety and security guidelines</li>
+                        <li>Respect user privacy and data protection rules</li>
+                    </ul>
+                </div>
+
+                <div class="terms-acceptance">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="acceptTerms" required>
+                        <span class="checkmark"></span>
+                        I have read and agree to the Terms & Conditions
+                    </label>
+                    <div class="button-group">
+                        <button onclick="window.location.href='index.html'" class="cancel-btn">Cancel</button>
+                        <button onclick="proceedToRegistration()" class="proceed-btn" id="proceedBtn" disabled>Proceed to Registration</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.getElementById('acceptTerms').addEventListener('change', function() {
+            document.getElementById('proceedBtn').disabled = !this.checked;
+        });
+
+        function proceedToRegistration() {
+            if(document.getElementById('acceptTerms').checked) {
+                window.location.href = 'collaborator-registration.html';
+            }
+        }
+    </script>
+</body>
+</html> 

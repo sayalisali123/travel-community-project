@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traveler Login - Pack and Meet</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/user-login.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* ... existing styles ... */
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="login-container">
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+            <div class="logo">
+                <img src="images/weblogo.webp" alt="Pack and Meet Logo">
+            </div>
+            
+            <!-- Sign In Form -->
+            <div id="signInForm" class="form-container">
+                <h2>Sign In</h2>
+                <form onsubmit="return handleSignIn(event)">
+                    <div class="form-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Sign In</button>
+                </form>
+                <p class="form-switch">
+                    Don't have an account? 
+                    <a href="#" onclick="toggleForm('signUpForm')">Sign Up</a>
+                </p>
+                <p class="form-switch">
+                    <a href="#" onclick="toggleForm('forgotPasswordForm')">Forgot Password?</a>
+                </p>
+            </div>
+
+            <!-- Sign Up Form -->
+            <div id="signUpForm" class="form-container hidden">
+                <h2>Sign Up</h2>
+                <form onsubmit="return handleSignUp(event)">
+                    <div class="form-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" placeholder="Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" placeholder="Password" required>
+                    </div>
+                    <div class="form-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" placeholder="Confirm Password" required>
+                    </div>
+                    <div class="terms-checkbox">
+                        <input type="checkbox" id="termsCheckbox" required onchange="handleTermsCheckbox(this)">
+                        <label for="termsCheckbox">I have read and agree to the <a href="traveler-terms.html" target="_blank">Terms and Conditions</a></label>
+                    </div>
+                    <button type="submit" class="submit-btn" id="signUpBtn" disabled>Sign Up</button>
+                </form>
+                <p class="form-switch">
+                    Already have an account? 
+                    <a href="#" onclick="toggleForm('signInForm')">Sign In</a>
+                </p>
+            </div>
+
+            <!-- Forgot Password Form -->
+            <div id="forgotPasswordForm" class="form-container hidden">
+                <h2>Reset Password</h2>
+                <form onsubmit="return handleForgotPassword(event)">
+                    <div class="form-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" placeholder="Email" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Send Reset Link</button>
+                </form>
+                <p class="form-switch">
+                    Remember your password? 
+                    <a href="#" onclick="toggleForm('signInForm')">Sign In</a>
+                </p>
+            </div>
+        </div>
+    </div>
+    <script src="js/user-login.js"></script>
+    <script>
+        // Check terms acceptance on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const termsAccepted = localStorage.getItem('termsAccepted');
+            if (termsAccepted !== 'true') {
+                window.location.href = 'traveler-terms.html';
+            }
+        });
+
+        // Handle terms checkbox
+        function handleTermsCheckbox(checkbox) {
+            const signUpBtn = document.getElementById('signUpBtn');
+            signUpBtn.disabled = !checkbox.checked;
+        }
+    </script>
+</body>
+</html> 

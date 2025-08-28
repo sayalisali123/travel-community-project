@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help Center - Maharashtra Travel Community</title>
+    <link rel="stylesheet" href="css/collaborator.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <img src="images/weblogo.webp" alt="Logo" class="logo">
+                <h3>Collaborator Panel</h3>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <h4>MAIN MENU</h4>
+                    <ul>
+                        <li>
+                            <a href="collaborator-dashboard.html" class="nav-link">
+                                <i class="fas fa-home"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#analytics" class="nav-link">
+                                <i class="fas fa-chart-line"></i>
+                                <span>Analytics</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <h4>TOUR MANAGEMENT</h4>
+                    <ul>
+                        <li>
+                            <a href="create-tour.html" class="nav-link">
+                                <i class="fas fa-plus-circle"></i>
+                                <span>Create Tour</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="my-tours.html" class="nav-link">
+                                <i class="fas fa-list-alt"></i>
+                                <span>My Tours</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="bookings.html" class="nav-link">
+                                <i class="fas fa-calendar-check"></i>
+                                <span>Bookings</span>
+                                <span class="badge">3</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <h4>ACCOUNT</h4>
+                    <ul>
+                        <li>
+                            <a href="collaborator-profile.html" class="nav-link">
+                                <i class="fas fa-user-circle"></i>
+                                <span>Profile</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="collaborator-settings.html" class="nav-link">
+                                <i class="fas fa-cog"></i>
+                                <span>Settings</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <h4>SUPPORT</h4>
+                    <ul>
+                        <li class="active">
+                            <a href="help-center.html" class="nav-link active">
+                                <i class="fas fa-question-circle"></i>
+                                <span>Help Center</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="index.html" class="nav-link" id="logoutLink">
+                                <i class="fas fa-sign-out-alt"></i>
+                                <span>Logout</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="top-header">
+                <div class="header-left">
+                    <button id="sidebar-toggle" class="sidebar-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h2>Help Center</h2>
+                </div>
+            </div>
+
+            <!-- Help Center Content -->
+            <div class="help-center">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search for help topics...">
+                </div>
+
+                <div class="chat-support-section">
+                    <div class="chat-support-card">
+                        <div class="chat-support-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="chat-support-content">
+                            <h3>Need Help?</h3>
+                            <p>Chat with our AI support assistant for instant help</p>
+                            <a href="chatbot.html" class="btn-primary">
+                                Start Chat <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resources-section">
+                    <div class="section-title">
+                        <i class="fas fa-star"></i>
+                        <h2>Popular Topics</h2>
+                    </div>
+
+                    <div class="resources-grid">
+                        <div class="resource-item">
+                            <div class="resource-icon">
+                                <i class="fas fa-route"></i>
+                            </div>
+                            <div class="resource-content">
+                                <h3>Creating Tours</h3>
+                                <p>Learn how to create and manage your tour packages</p>
+                                <a href="#" class="resource-link">
+                                    View Guide <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="resource-item">
+                            <div class="resource-icon">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <div class="resource-content">
+                                <h3>Managing Bookings</h3>
+                                <p>Handle bookings and customer interactions</p>
+                                <a href="#" class="resource-link">
+                                    View Guide <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="resource-item">
+                            <div class="resource-icon">
+                                <i class="fas fa-wallet"></i>
+                            </div>
+                            <div class="resource-content">
+                                <h3>Payments & Pricing</h3>
+                                <p>Set up payments and manage pricing</p>
+                                <a href="#" class="resource-link">
+                                    View Guide <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="resource-item">
+                            <div class="resource-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="resource-content">
+                                <h3>Analytics & Reports</h3>
+                                <p>Track your performance and generate reports</p>
+                                <a href="#" class="resource-link">
+                                    View Guide <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-section">
+                    <div class="section-title">
+                        <i class="fas fa-question-circle"></i>
+                        <h2>Frequently Asked Questions</h2>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>How do I create a new tour?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>To create a new tour:</p>
+                            <ul>
+                                <li>Click on "Create Tour" in the sidebar</li>
+                                <li>Fill in the tour details including title, date, duration, etc.</li>
+                                <li>Add your itinerary and pricing information</li>
+                                <li>Upload tour images and media</li>
+                                <li>Click "Publish" to make your tour live</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>How do I manage bookings?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>You can manage all your bookings through the Bookings dashboard. Here you can:</p>
+                            <ul>
+                                <li>View upcoming and past bookings</li>
+                                <li>Confirm or cancel reservations</li>
+                                <li>Communicate with customers</li>
+                                <li>Generate booking reports</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/help-center.js"></script>
+    <script>
+        // Add click event listeners to FAQ questions
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const icon = question.querySelector('i');
+                
+                // Toggle answer visibility
+                answer.style.display = answer.style.display === 'none' ? 'block' : 'none';
+                
+                // Rotate icon
+                icon.style.transform = answer.style.display === 'none' ? 'rotate(0deg)' : 'rotate(180deg)';
+            });
+        });
+    </script>
+</body>
+</html> 

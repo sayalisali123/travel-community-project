@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Buddies - Pack & Meet</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .buddies-container {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .filters-section {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            border: 2px solid #3498db;
+            border-radius: 20px;
+            background: transparent;
+            color: #3498db;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active {
+            background: #3498db;
+            color: white;
+        }
+
+        .buddies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .buddy-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .buddy-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .buddy-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .buddy-info {
+            padding: 1.5rem;
+        }
+
+        .buddy-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 0 0 0.5rem 0;
+            color: #2c3e50;
+        }
+
+        .buddy-details {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .buddy-interests {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .interest-tag {
+            background: #f0f3f4;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            color: #2c3e50;
+        }
+
+        .buddy-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .connect-btn, .invite-btn {
+            flex: 1;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .connect-btn {
+            background: #3498db;
+            color: white;
+        }
+
+        .invite-btn {
+            background: #2ecc71;
+            color: white;
+        }
+
+        .connect-btn:hover {
+            background: #2980b9;
+        }
+
+        .invite-btn:hover {
+            background: #27ae60;
+        }
+
+        .match-percentage {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(46, 204, 113, 0.9);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-weight: 500;
+        }
+
+        /* Add logo styles */
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <div class="logo">
+                        <img src="images/logo.svg" alt="Pack & Meet Logo">
+                    </div>
+                    <h2 class="logo-text">Pack & Meet</h2>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="dashboard.html"><i class="fas fa-home"></i> Home</a>
+                    </li>
+                    <li>
+                        <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+                    </li>
+                    <li>
+                        <a href="my-trips.html"><i class="fas fa-map-marked-alt"></i> My Trips</a>
+                    </li>
+                    <li class="active">
+                        <a href="travel-buddies.html"><i class="fas fa-users"></i> Travel Buddies</a>
+                    </li>
+                    <li>
+                        <a href="chat-rooms.html"><i class="fas fa-comments"></i> Chat Rooms</a>
+                    </li>
+                    <li>
+                        <a href="travel-blogs.html"><i class="fas fa-blog"></i> Travel Blogs</a>
+                    </li>
+                    <li>
+                        <a href="emergency.html"><i class="fas fa-ambulance"></i> Emergency</a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="buddies-container">
+                <div class="filters-section">
+                    <h2>Find Your Travel Buddy</h2>
+                    <div class="filter-buttons">
+                        <button class="filter-btn" data-filter="women">Only Women</button>
+                        <button class="filter-btn" data-filter="elderly">Elderly-friendly</button>
+                        <button class="filter-btn" data-filter="family">Family travelers</button>
+                        <button class="filter-btn" data-filter="genz">Gen Z</button>
+                    </div>
+                </div>
+
+                <div class="buddies-grid" id="buddiesGrid">
+                    <!-- Buddy cards will be dynamically inserted here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Mock data for travel buddies
+        const mockBuddies = [
+            {
+                id: 1,
+                name: "Sarah Chen",
+                age: 28,
+                location: "Singapore",
+                image: "images/buddy1.jpg",
+                interests: ["Adventure", "Photography", "Hiking"],
+                bio: "Adventure seeker and photography enthusiast. Love exploring new cultures!",
+                match: 95,
+                tags: ["women", "genz"]
+            },
+            {
+                id: 2,
+                name: "Robert Wilson",
+                age: 65,
+                location: "London, UK",
+                image: "images/buddy2.jpg",
+                interests: ["Cultural Tours", "History", "Food"],
+                bio: "Retired teacher, passionate about history and local cuisines.",
+                match: 85,
+                tags: ["elderly"]
+            },
+            {
+                id: 3,
+                name: "The Thompson Family",
+                age: 42,
+                location: "Sydney, AU",
+                image: "images/buddy3.jpg",
+                interests: ["Family Activities", "Beach", "Theme Parks"],
+                bio: "Family of 4, looking for other families to travel with!",
+                match: 80,
+                tags: ["family"]
+            }
+        ];
+
+        // Function to create buddy cards
+        function createBuddyCard(buddy) {
+            return `
+                <div class="buddy-card" data-tags="${buddy.tags.join(' ')}">
+                    <div class="match-percentage">${buddy.match}% Match</div>
+                    <img src="${buddy.image}" alt="${buddy.name}" class="buddy-image">
+                    <div class="buddy-info">
+                        <h3 class="buddy-name">${buddy.name}</h3>
+                        <p class="buddy-details">${buddy.age} • ${buddy.location}</p>
+                        <p class="buddy-details">${buddy.bio}</p>
+                        <div class="buddy-interests">
+                            ${buddy.interests.map(interest => `
+                                <span class="interest-tag">${interest}</span>
+                            `).join('')}
+                        </div>
+                        <div class="buddy-actions">
+                            <button class="connect-btn" onclick="connectWithBuddy(${buddy.id})">Connect</button>
+                            <button class="invite-btn" onclick="inviteBuddy(${buddy.id})">Invite</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Function to filter buddies
+        function filterBuddies(filter) {
+            const cards = document.querySelectorAll('.buddy-card');
+            cards.forEach(card => {
+                const tags = card.dataset.tags.split(' ');
+                if (filter === 'all' || tags.includes(filter)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Function to connect with buddy
+        function connectWithBuddy(buddyId) {
+            // Create private chat room
+            const chatRoomId = `private_${Date.now()}`;
+            const buddy = mockBuddies.find(b => b.id === buddyId);
+            
+            // Save chat room to localStorage
+            const chatRooms = JSON.parse(localStorage.getItem('chatRooms')) || [];
+            chatRooms.push({
+                id: chatRoomId,
+                name: `Chat with ${buddy.name}`,
+                type: 'private',
+                participants: [buddy.id],
+                messages: []
+            });
+            localStorage.setItem('chatRooms', JSON.stringify(chatRooms));
+            
+            // Redirect to chat room
+            window.location.href = `chat-rooms.html?room=${chatRoomId}`;
+        }
+
+        // Function to invite buddy
+        function inviteBuddy(buddyId) {
+            const buddy = mockBuddies.find(b => b.id === buddyId);
+            alert(`Invitation sent to ${buddy.name}!`);
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Populate buddy cards
+            const buddiesGrid = document.getElementById('buddiesGrid');
+            mockBuddies.forEach(buddy => {
+                buddiesGrid.innerHTML += createBuddyCard(buddy);
+            });
+
+            // Add filter button listeners
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    filterBuddies(this.dataset.filter);
+                });
+            });
+        });
+    </script>
+</body>
+</html> 

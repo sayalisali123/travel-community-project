@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connect with Travelers - Maharashtra Travel Community</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/destination-details.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .connect-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .section-header {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .section-header h2 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            color: #666;
+        }
+
+        /* Nearby Travelers Section */
+        .filters {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-item {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .filter-item select, .filter-item input {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .travelers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .traveler-card {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .traveler-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .traveler-photo {
+            height: 200px;
+            background: #e0e0e0;
+            position: relative;
+        }
+
+        .traveler-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .traveler-info {
+            padding: 1rem;
+        }
+
+        .traveler-name {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .traveler-details {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .connect-btn {
+            background: #27ae60;
+            color: #fff;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+
+        .connect-btn:hover {
+            background: #219a52;
+        }
+
+        /* Chat Groups Section */
+        .chat-groups {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .chat-group {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .group-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .group-icon {
+            width: 50px;
+            height: 50px;
+            background: #e8f5e9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #27ae60;
+        }
+
+        .group-info h3 {
+            color: #2c3e50;
+            margin-bottom: 0.3rem;
+        }
+
+        .group-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Travel Stories Section */
+        .stories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .story-card {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .story-image {
+            height: 200px;
+            background: #e0e0e0;
+        }
+
+        .story-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .story-content {
+            padding: 1.5rem;
+        }
+
+        .story-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .story-title {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        .story-preview {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .story-actions {
+            display: flex;
+            gap: 1rem;
+            color: #666;
+        }
+
+        .story-action {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+
+        .story-action:hover {
+            color: #27ae60;
+        }
+    </style>
+</head>
+<body>
+    <div class="connect-container">
+        <!-- Nearby Travelers Section -->
+        <section>
+            <div class="section-header">
+                <h2>Explore Travelers Nearby</h2>
+                <p>Connect with fellow travelers in your area or heading to similar destinations</p>
+            </div>
+
+            <div class="filters">
+                <div class="filter-item">
+                    <select>
+                        <option>Select City</option>
+                        <option>Mumbai</option>
+                        <option>Pune</option>
+                        <option>Nashik</option>
+                        <option>Aurangabad</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <select>
+                        <option>Travel Dates</option>
+                        <option>This Week</option>
+                        <option>This Month</option>
+                        <option>Next Month</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <select>
+                        <option>Interests</option>
+                        <option>Adventure</option>
+                        <option>Culture</option>
+                        <option>Food</option>
+                        <option>Photography</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="travelers-grid">
+                <div class="traveler-card">
+                    <div class="traveler-photo">
+                        <img src="images/travelers/traveler1.jpg" alt="Traveler">
+                    </div>
+                    <div class="traveler-info">
+                        <h3 class="traveler-name">Aditya Mehta</h3>
+                        <p class="traveler-details">
+                            📍 Mumbai<br>
+                            🎯 Heading to: Raigad Fort<br>
+                            🗣️ Speaks: English, Hindi, Marathi
+                        </p>
+                        <button class="connect-btn">Connect</button>
+                    </div>
+                </div>
+
+                <div class="traveler-card">
+                    <div class="traveler-photo">
+                        <img src="images/travelers/traveler2.jpg" alt="Traveler">
+                    </div>
+                    <div class="traveler-info">
+                        <h3 class="traveler-name">Sneha Patil</h3>
+                        <p class="traveler-details">
+                            📍 Pune<br>
+                            🎯 Heading to: Lonavala<br>
+                            🗣️ Speaks: English, Marathi
+                        </p>
+                        <button class="connect-btn">Connect</button>
+                    </div>
+                </div>
+
+                <div class="traveler-card">
+                    <div class="traveler-photo">
+                        <img src="images/travelers/traveler3.jpg" alt="Traveler">
+                    </div>
+                    <div class="traveler-info">
+                        <h3 class="traveler-name">Rahul Sinha</h3>
+                        <p class="traveler-details">
+                            📍 Nashik<br>
+                            🎯 Heading to: Trimbakeshwar<br>
+                            🗣️ Speaks: English, Hindi
+                        </p>
+                        <button class="connect-btn">Connect</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chat Groups Section -->
+        <section>
+            <div class="section-header">
+                <h2>Join Travel Chat Groups</h2>
+                <p>Connect with travelers in topic-based discussion groups</p>
+            </div>
+
+            <div class="chat-groups">
+                <div class="chat-group">
+                    <div class="group-header">
+                        <div class="group-icon">
+                            <i class="fas fa-hiking"></i>
+                        </div>
+                        <div class="group-info">
+                            <h3>Adventure Seekers</h3>
+                            <p>1,234 members</p>
+                        </div>
+                    </div>
+                    <button class="connect-btn">Join Group</button>
+                </div>
+
+                <div class="chat-group">
+                    <div class="group-header">
+                        <div class="group-icon">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                        <div class="group-info">
+                            <h3>Photography Enthusiasts</h3>
+                            <p>987 members</p>
+                        </div>
+                    </div>
+                    <button class="connect-btn">Join Group</button>
+                </div>
+
+                <div class="chat-group">
+                    <div class="group-header">
+                        <div class="group-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <div class="group-info">
+                            <h3>Food Explorers</h3>
+                            <p>756 members</p>
+                        </div>
+                    </div>
+                    <button class="connect-btn">Join Group</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Travel Stories Section -->
+        <section>
+            <div class="section-header">
+                <h2>Travel Stories</h2>
+                <p>Share and discover amazing travel experiences</p>
+            </div>
+
+            <div class="stories-grid">
+                <div class="story-card">
+                    <div class="story-image">
+                        <img src="images/destinations/raigad.jpeg" alt="Raigad Fort">
+                    </div>
+                    <div class="story-content">
+                        <div class="story-meta">
+                            <span>By Priya Sharma</span>
+                            <span>2 days ago</span>
+                        </div>
+                        <h3 class="story-title">A Magical Trek to Raigad Fort</h3>
+                        <p class="story-preview">
+                            The early morning trek to Raigad Fort was an unforgettable experience. The mist-covered peaks and the historical significance...
+                        </p>
+                        <div class="story-actions">
+                            <div class="story-action">
+                                <i class="far fa-heart"></i>
+                                <span>124</span>
+                            </div>
+                            <div class="story-action">
+                                <i class="far fa-comment"></i>
+                                <span>45</span>
+                            </div>
+                            <div class="story-action">
+                                <i class="far fa-bookmark"></i>
+                                <span>Save</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="story-card">
+                    <div class="story-image">
+                        <img src="images/destinations/sindhudurg.jpeg" alt="Sindhudurg">
+                    </div>
+                    <div class="story-content">
+                        <div class="story-meta">
+                            <span>By Raj Patel</span>
+                            <span>4 days ago</span>
+                        </div>
+                        <h3 class="story-title">Hidden Beaches of Sindhudurg</h3>
+                        <p class="story-preview">
+                            Discovered some pristine beaches away from the tourist crowds. The local fishing villages and authentic seafood...
+                        </p>
+                        <div class="story-actions">
+                            <div class="story-action">
+                                <i class="far fa-heart"></i>
+                                <span>98</span>
+                            </div>
+                            <div class="story-action">
+                                <i class="far fa-comment"></i>
+                                <span>32</span>
+                            </div>
+                            <div class="story-action">
+                                <i class="far fa-bookmark"></i>
+                                <span>Save</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Add interactivity to connect buttons
+        document.querySelectorAll('.connect-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                if (this.textContent === 'Connect') {
+                    alert('Connection request sent! Wait for the traveler to accept.');
+                } else if (this.textContent === 'Join Group') {
+                    alert('Welcome to the group! You can now participate in discussions.');
+                }
+            });
+        });
+
+        // Add interactivity to story actions
+        document.querySelectorAll('.story-action').forEach(action => {
+            action.addEventListener('click', function() {
+                const icon = this.querySelector('i');
+                if (icon.classList.contains('far')) {
+                    icon.classList.remove('far');
+                    icon.classList.add('fas');
+                } else {
+                    icon.classList.remove('fas');
+                    icon.classList.add('far');
+                }
+            });
+        });
+
+        // Add interactivity to filters
+        document.querySelectorAll('.filter-item select').forEach(select => {
+            select.addEventListener('change', function() {
+                alert('Filters applied! This feature will be implemented soon.');
+            });
+        });
+    </script>
+</body>
+</html> 

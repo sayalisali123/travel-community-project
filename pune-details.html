@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pune - Maharashtra Travel Community</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/destination-details.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="dashboard.html" class="nav-logo">
+                <i class="fas fa-mountain"></i>
+                <span>MTC</span>
+            </a>
+            <div class="nav-links">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="#" class="active">Destinations</a>
+                <a href="#">My Trips</a>
+                <a href="#">Travel Groups</a>
+                <a href="#">Profile</a>
+            </div>
+            <div class="nav-actions">
+                <button class="search-btn">
+                    <i class="fas fa-search"></i>
+                </button>
+                <button class="notifications-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+                <div class="user-profile">
+                    <img src="images/profile.jpg" alt="Profile">
+                    <span>John Doe</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="destination-container">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <img src="images/destinations/pune.jpg" alt="Pune">
+            <div class="hero-content">
+                <h1>Pune</h1>
+                <p>The Oxford of the East</p>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Overview -->
+            <section class="overview">
+                <h2>Overview</h2>
+                <p>Pune, known as the 'Oxford of the East', is a vibrant city that perfectly blends modernity with tradition. Home to numerous educational institutions, historical landmarks, and a thriving cultural scene, Pune offers visitors a unique experience of Maharashtra's rich heritage.</p>
+            </section>
+
+            <!-- Key Attractions -->
+            <section class="attractions">
+                <h2>Key Attractions</h2>
+                <div class="attraction-grid">
+                    <div class="attraction-card">
+                        <img src="images/attractions/shaniwar-wada.jpg" alt="Shaniwar Wada">
+                        <h3>Shaniwar Wada</h3>
+                        <p>Historical fortification and palace</p>
+                    </div>
+                    <div class="attraction-card">
+                        <img src="images/attractions/aga-khan-palace.jpg" alt="Aga Khan Palace">
+                        <h3>Aga Khan Palace</h3>
+                        <p>Historical monument and museum</p>
+                    </div>
+                    <div class="attraction-card">
+                        <img src="images/attractions/sinhagad-fort.jpg" alt="Sinhagad Fort">
+                        <h3>Sinhagad Fort</h3>
+                        <p>Ancient mountain fortress</p>
+                    </div>
+                    <div class="attraction-card">
+                        <img src="images/attractions/dagdusheth-temple.jpg" alt="Dagdusheth Temple">
+                        <h3>Dagdusheth Temple</h3>
+                        <p>Famous Ganesh temple</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Travel Tips -->
+            <section class="travel-tips">
+                <h2>Travel Tips</h2>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <i class="fas fa-calendar"></i>
+                        <h3>Best Time to Visit</h3>
+                        <p>October to March</p>
+                    </div>
+                    <div class="tip-card">
+                        <i class="fas fa-bus"></i>
+                        <h3>Getting Around</h3>
+                        <p>Local buses, Auto-rickshaws, Metro</p>
+                    </div>
+                    <div class="tip-card">
+                        <i class="fas fa-hotel"></i>
+                        <h3>Accommodation</h3>
+                        <p>Hotels, Hostels, Guest houses</p>
+                    </div>
+                    <div class="tip-card">
+                        <i class="fas fa-utensils"></i>
+                        <h3>Local Cuisine</h3>
+                        <p>Misal Pav, Vada Pav, Bhakarvadi</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Interactive Elements -->
+            <section class="interactive-elements">
+                <div class="action-buttons">
+                    <button class="btn view-map" onclick="showMap()">
+                        <i class="fas fa-map-marked-alt"></i> View Map
+                    </button>
+                    <button class="btn join-group" onclick="joinGroup()">
+                        <i class="fas fa-users"></i> Join Travel Group
+                    </button>
+                    <button class="btn share" onclick="shareDestination()">
+                        <i class="fas fa-share-alt"></i> Share
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/destination-details.js"></script>
+</body>
+</html> 

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Event - Maharashtra Travel Community</title>
+    <link rel="stylesheet" href="css/collaborator.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <img src="images/weblogo.webp" alt="Logo" class="logo">
+                <h3>Collaborator Panel</h3>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <h4>MAIN MENU</h4>
+                    <ul>
+                        <li>
+                            <a href="collaborator-dashboard.html" class="nav-link">
+                                <i class="fas fa-home"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#analytics" class="nav-link">
+                                <i class="fas fa-chart-line"></i>
+                                <span>Analytics</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <h4>EVENT MANAGEMENT</h4>
+                    <ul>
+                        <li class="active">
+                            <a href="create-event.html" class="nav-link">
+                                <i class="fas fa-plus-circle"></i>
+                                <span>Create Event</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#events" class="nav-link">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>My Events</span>
+                                <span class="badge">5</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#bookings" class="nav-link">
+                                <i class="fas fa-ticket-alt"></i>
+                                <span>Bookings</span>
+                                <span class="badge badge-warning">3</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <h4>ACCOUNT</h4>
+                    <ul>
+                        <li>
+                            <a href="#profile" class="nav-link">
+                                <i class="fas fa-user-circle"></i>
+                                <span>Profile</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#settings" class="nav-link">
+                                <i class="fas fa-cog"></i>
+                                <span>Settings</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <h4>SUPPORT</h4>
+                    <ul>
+                        <li>
+                            <a href="#help" class="nav-link">
+                                <i class="fas fa-question-circle"></i>
+                                <span>Help Center</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="collaborator-login.html" class="nav-link">
+                                <i class="fas fa-sign-out-alt"></i>
+                                <span>Logout</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="top-header">
+                <div class="header-left">
+                    <button id="sidebar-toggle" class="sidebar-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h2>Create New Event</h2>
+                </div>
+                <div class="header-right">
+                    <div class="user-info">
+                        <span class="user-name" id="agencyName">Agency Name</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-container">
+                <form class="event-form" id="createEventForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="eventTitle">Event Title</label>
+                            <input type="text" id="eventTitle" name="eventTitle" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="eventType">Event Type</label>
+                            <select id="eventType" name="eventType" required>
+                                <option value="">Select event type</option>
+                                <option value="tour">Tour</option>
+                                <option value="workshop">Workshop</option>
+                                <option value="forum">Forum</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="eventDescription">Event Description</label>
+                        <textarea id="eventDescription" name="eventDescription" rows="4" required></textarea>
+                    </div>
+
+                    <div class="datetime-group">
+                        <div class="form-group">
+                            <label for="eventDate">Date</label>
+                            <input type="date" id="eventDate" name="eventDate" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="eventTime">Time</label>
+                            <input type="time" id="eventTime" name="eventTime" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="maxParticipants">Maximum Participants</label>
+                            <input type="number" id="maxParticipants" name="maxParticipants" min="1" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="eventPrice">Event Price</label>
+                            <div class="price-input">
+                                <input type="number" id="eventPrice" name="eventPrice" min="0" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="itinerary-section">
+                        <h3>Itinerary Details</h3>
+                        <div class="day-container">
+                            <h4><i class="fas fa-calendar-day"></i> Day 1</h4>
+                            <div class="form-group">
+                                <textarea id="day1Itinerary" name="day1Itinerary" placeholder="Enter the itinerary details for Day 1..." required></textarea>
+                            </div>
+                        </div>
+                        <!-- More days can be added dynamically -->
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eventImage">Event Image</label>
+                        <div class="file-input-container">
+                            <div class="file-input-label">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <span>Choose an image</span>
+                            </div>
+                            <input type="file" id="eventImage" name="eventImage" accept="image/*">
+                        </div>
+                        <div class="event-image-preview">
+                            <div class="placeholder">
+                                <i class="fas fa-image"></i>
+                                <p>No image selected</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="window.history.back()">Cancel</button>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-plus"></i>
+                            Create Event
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/create-event.js"></script>
+</body>
+</html> 

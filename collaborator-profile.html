@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collaborator Profile - Maharashtra Travel Community</title>
+    <link rel="stylesheet" href="css/collaborator.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <img src="images/weblogo.webp" alt="Logo" class="logo">
+                <h3>Collaborator Panel</h3>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <h4>MAIN MENU</h4>
+                    <ul>
+                        <li>
+                            <a href="collaborator-dashboard.html" class="nav-link">
+                                <i class="fas fa-home"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#analytics" class="nav-link">
+                                <i class="fas fa-chart-line"></i>
+                                <span>Analytics</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <h4>TOUR MANAGEMENT</h4>
+                    <ul>
+                        <li>
+                            <a href="create-tour.html" class="nav-link">
+                                <i class="fas fa-plus-circle"></i>
+                                <span>Create Tour</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="my-tours.html" class="nav-link">
+                                <i class="fas fa-list-alt"></i>
+                                <span>My Tours</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="bookings.html" class="nav-link">
+                                <i class="fas fa-calendar-check"></i>
+                                <span>Bookings</span>
+                                <span class="badge">3</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <h4>ACCOUNT</h4>
+                    <ul>
+                        <li class="active">
+                            <a href="collaborator-profile.html" class="nav-link active">
+                                <i class="fas fa-user-circle"></i>
+                                <span>Profile</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#settings" class="nav-link">
+                                <i class="fas fa-cog"></i>
+                                <span>Settings</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <h4>SUPPORT</h4>
+                    <ul>
+                        <li>
+                            <a href="#help" class="nav-link">
+                                <i class="fas fa-question-circle"></i>
+                                <span>Help Center</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="collaborator-login.html" class="nav-link">
+                                <i class="fas fa-sign-out-alt"></i>
+                                <span>Logout</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="top-header">
+                <div class="header-left">
+                    <button id="sidebar-toggle" class="sidebar-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h2>My Profile</h2>
+                </div>
+                <div class="header-right">
+                    <button id="editProfileBtn" class="btn-primary">
+                        <i class="fas fa-edit"></i>
+                        Edit Profile
+                    </button>
+                </div>
+            </div>
+
+            <!-- Profile Content -->
+            <div class="profile-container">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <img src="images/profile-placeholder.jpg" alt="Profile Picture" id="profilePicture">
+                        <button class="change-photo-btn" id="changePhotoBtn">
+                            <i class="fas fa-camera"></i>
+                        </button>
+                    </div>
+                    <div class="profile-info">
+                        <h2 id="agencyName">Agency Name</h2>
+                        <p id="agencyType">Tour Operator</p>
+                    </div>
+                </div>
+
+                <div class="profile-content">
+                    <div class="profile-section">
+                        <h3>Basic Information</h3>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <label>Full Name</label>
+                                <p id="fullName">John Doe</p>
+                            </div>
+                            <div class="info-item">
+                                <label>Email</label>
+                                <p id="email">john@example.com</p>
+                            </div>
+                            <div class="info-item">
+                                <label>Phone</label>
+                                <p id="phone">+91 98765 43210</p>
+                            </div>
+                            <div class="info-item">
+                                <label>Location</label>
+                                <p id="location">Mumbai, Maharashtra</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-section">
+                        <h3>Agency Details</h3>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <label>Agency Name</label>
+                                <p id="agencyNameDetail">Travel Adventures</p>
+                            </div>
+                            <div class="info-item">
+                                <label>Registration Number</label>
+                                <p id="registrationNumber">REG123456</p>
+                            </div>
+                            <div class="info-item">
+                                <label>GST Number</label>
+                                <p id="gstNumber">GST123456789</p>
+                            </div>
+                            <div class="info-item">
+                                <label>Established Year</label>
+                                <p id="establishedYear">2020</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-section">
+                        <h3>Business Information</h3>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <label>Business Type</label>
+                                <p id="businessType">Tour Operator</p>
+                            </div>
+                            <div class="info-item">
+                                <label>Specialization</label>
+                                <p id="specialization">Adventure Tours, Heritage Tours</p>
+                            </div>
+                            <div class="info-item">
+                                <label>Languages</label>
+                                <p id="languages">English, Hindi, Marathi</p>
+                            </div>
+                            <div class="info-item">
+                                <label>Operating Areas</label>
+                                <p id="operatingAreas">Maharashtra, Goa</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-section">
+                        <h3>Documents</h3>
+                        <div class="documents-grid">
+                            <div class="document-item">
+                                <i class="fas fa-file-alt"></i>
+                                <span>Business Registration</span>
+                                <a href="#" class="view-doc">View</a>
+                            </div>
+                            <div class="document-item">
+                                <i class="fas fa-file-alt"></i>
+                                <span>GST Certificate</span>
+                                <a href="#" class="view-doc">View</a>
+                            </div>
+                            <div class="document-item">
+                                <i class="fas fa-file-alt"></i>
+                                <span>Insurance Policy</span>
+                                <a href="#" class="view-doc">View</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div id="editProfileModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Profile</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="editProfileForm" class="edit-profile-form">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="editFullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="editEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" id="editPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Location</label>
+                        <input type="text" id="editLocation" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Agency Name</label>
+                        <input type="text" id="editAgencyName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Registration Number</label>
+                        <input type="text" id="editRegistrationNumber" required>
+                    </div>
+                    <div class="form-group">
+                        <label>GST Number</label>
+                        <input type="text" id="editGstNumber" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Established Year</label>
+                        <input type="number" id="editEstablishedYear" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Business Type</label>
+                        <select id="editBusinessType" required>
+                            <option value="Tour Operator">Tour Operator</option>
+                            <option value="Travel Agency">Travel Agency</option>
+                            <option value="Adventure Company">Adventure Company</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Specialization</label>
+                        <input type="text" id="editSpecialization" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Languages</label>
+                        <input type="text" id="editLanguages" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Operating Areas</label>
+                        <input type="text" id="editOperatingAreas" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="closeEditModal()">Cancel</button>
+                        <button type="submit" class="btn-primary">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/collaborator-profile.js"></script>
+</body>
+</html> 

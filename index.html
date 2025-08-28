@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pack and Meet</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="login-container">
+            <div class="logo">
+                <img src="images/weblogo.webp" alt="Pack and Meet Logo">
+            </div>
+            <div class="login-options">
+                <h2>Welcome! Please select your role</h2>
+                <div class="role-buttons">
+                    <button class="role-btn admin-btn" onclick="window.location.href='admin-login.html'">
+                        <i class="fas fa-user-shield"></i>
+                        Admin Login
+                    </button>
+                    <button class="role-btn user-btn" onclick="checkTermsAndProceed()">
+                        <i class="fas fa-user"></i>
+                        Traveler Login
+                    </button>
+                    <button class="role-btn collaborator-btn" onclick="window.location.href='collaborator-terms.html'">
+                        <i class="fas fa-handshake"></i>
+                        Become a Collaborator
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="js/main.js"></script>
+    <script>
+        function checkTermsAndProceed() {
+            const termsAccepted = localStorage.getItem('termsAccepted');
+            if (termsAccepted !== 'true') {
+                window.location.href = 'traveler-terms.html';
+            } else {
+                window.location.href = 'user-login.html';
+            }
+        }
+    </script>
+</body>
+</html> 

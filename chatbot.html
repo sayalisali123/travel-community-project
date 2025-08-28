@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Chat - Maharashtra Travel Community</title>
+    <link rel="stylesheet" href="css/chatbot.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="chatbot-page">
+        <div class="chatbot-container">
+            <div class="chatbot-header">
+                <i class="fas fa-robot"></i>
+                <h1>Support Assistant</h1>
+                <a href="help-center.html" class="close-btn">
+                    <i class="fas fa-times"></i>
+                </a>
+            </div>
+            
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="welcome-message">
+                    <h2>Welcome to Support Chat!</h2>
+                    <p>I'm here to help you with any questions about our platform. How can I assist you today?</p>
+                    <div class="quick-actions">
+                        <button class="quick-action-btn">How to create a tour?</button>
+                        <button class="quick-action-btn">Managing bookings</button>
+                        <button class="quick-action-btn">Payment issues</button>
+                        <button class="quick-action-btn">Account settings</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chatbot-input">
+                <div class="input-container">
+                    <input type="text" id="chatbotInput" placeholder="Type your message here...">
+                    <button class="send-button" id="sendMessage">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/chatbot.js"></script>
+</body>
+</html> 

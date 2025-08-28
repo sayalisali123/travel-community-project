@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aadhar Verification - Pack and Meet</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            background: #f5f6fa;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .verification-container {
+            max-width: 500px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .verification-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .verification-header h1 {
+            color: #2c3e50;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .verification-header p {
+            color: #7f8c8d;
+            font-size: 1rem;
+        }
+
+        .verification-form {
+            margin-top: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+
+        .otp-group {
+            display: none;
+            margin-top: 1rem;
+        }
+
+        .otp-group.show {
+            display: block;
+        }
+
+        .otp-inputs {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+
+        .otp-inputs input {
+            width: 50px;
+            height: 50px;
+            text-align: center;
+            font-size: 1.2rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+        }
+
+        .timer {
+            text-align: center;
+            color: #7f8c8d;
+            margin: 1rem 0;
+            display: none;
+        }
+
+        .resend-otp {
+            text-align: center;
+            margin: 1rem 0;
+        }
+
+        .resend-otp button {
+            background: none;
+            border: none;
+            color: #3498db;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .resend-otp button:disabled {
+            color: #bdc3c7;
+            cursor: not-allowed;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: #2980b9;
+        }
+
+        .submit-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: #3498db;
+            text-decoration: none;
+            margin-bottom: 1rem;
+        }
+
+        .back-btn:hover {
+            color: #2980b9;
+        }
+
+        .success-message {
+            color: #27ae60;
+            text-align: center;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="verification-container">
+        <a href="user-login.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Back to Login
+        </a>
+        <div class="verification-header">
+            <h1>Aadhar Verification</h1>
+            <p>Please verify your Aadhar details to continue</p>
+        </div>
+
+        <div class="verification-form">
+            <form id="verificationForm">
+                <div class="form-group">
+                    <label for="aadharNumber">Aadhar Number</label>
+                    <input type="text" id="aadharNumber" placeholder="Enter 12-digit Aadhar number" maxlength="12" required>
+                    <div class="error-message" id="aadharError"></div>
+                </div>
+
+                <div class="otp-group" id="otpGroup">
+                    <p>Enter the OTP sent to your registered mobile number</p>
+                    <div class="otp-inputs">
+                        <input type="text" maxlength="1" pattern="[0-9]" required>
+                        <input type="text" maxlength="1" pattern="[0-9]" required>
+                        <input type="text" maxlength="1" pattern="[0-9]" required>
+                        <input type="text" maxlength="1" pattern="[0-9]" required>
+                    </div>
+                    <div class="timer" id="otpTimer">Resend OTP in: <span>30</span>s</div>
+                    <div class="resend-otp">
+                        <button type="button" id="resendOtp" disabled onclick="resendOTP()">Resend OTP</button>
+                    </div>
+                    <div class="error-message" id="otpError"></div>
+                </div>
+
+                <button type="button" class="submit-btn" id="submitBtn" onclick="handleVerification()">Send OTP</button>
+                <div class="success-message" id="successMessage">Verification successful! Redirecting...</div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let timerInterval;
+        const otpGroup = document.getElementById('otpGroup');
+        const submitBtn = document.getElementById('submitBtn');
+        const resendBtn = document.getElementById('resendOtp');
+        const otpTimer = document.getElementById('otpTimer');
+        const otpInputs = document.querySelectorAll('.otp-inputs input');
+        const aadharInput = document.getElementById('aadharNumber');
+        const aadharError = document.getElementById('aadharError');
+        const otpError = document.getElementById('otpError');
+        const successMessage = document.getElementById('successMessage');
+
+        // Handle Aadhar number validation
+        aadharInput.addEventListener('input', function(e) {
+            const aadharNumber = e.target.value;
+            
+            if (aadharNumber.length === 12) {
+                if (!/^\d{12}$/.test(aadharNumber)) {
+                    aadharError.textContent = 'Please enter a valid 12-digit Aadhar number';
+                    aadharError.classList.add('show');
+                    submitBtn.disabled = true;
+                } else {
+                    aadharError.classList.remove('show');
+                    submitBtn.disabled = false;
+                }
+            } else {
+                aadharError.classList.remove('show');
+                submitBtn.disabled = true;
+            }
+        });
+
+        // Handle OTP input
+        otpInputs.forEach((input, index) => {
+            input.addEventListener('input', function(e) {
+                if (this.value.length === 1) {
+                    if (index < otpInputs.length - 1) {
+                        otpInputs[index + 1].focus();
+                    }
+                }
+            });
+
+            input.addEventListener('keydown', function(e) {
+                if (e.key === 'Backspace' && !this.value && index > 0) {
+                    otpInputs[index - 1].focus();
+                }
+            });
+        });
+
+        // Start OTP timer
+        function startOTPTimer() {
+            let timeLeft = 30;
+            resendBtn.disabled = true;
+            otpTimer.style.display = 'block';
+            
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                otpTimer.querySelector('span').textContent = timeLeft;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    resendBtn.disabled = false;
+                    otpTimer.style.display = 'none';
+                }
+            }, 1000);
+        }
+
+        // Handle form submission
+        function handleVerification() {
+            if (!otpGroup.classList.contains('show')) {
+                // Send OTP
+                const aadharNumber = aadharInput.value;
+                
+                if (!aadharNumber || aadharNumber.length !== 12 || !/^\d{12}$/.test(aadharNumber)) {
+                    aadharError.textContent = 'Please enter a valid 12-digit Aadhar number';
+                    aadharError.classList.add('show');
+                    return;
+                }
+                
+                // Here you would typically make an API call to send OTP
+                console.log('Sending OTP for Aadhar:', aadharNumber);
+                
+                otpGroup.classList.add('show');
+                submitBtn.textContent = 'Verify OTP';
+                startOTPTimer();
+            } else {
+                // Verify OTP
+                const otp = Array.from(otpInputs).map(input => input.value).join('');
+                
+                if (otp.length !== 4) {
+                    otpError.textContent = 'Please enter the complete OTP';
+                    otpError.classList.add('show');
+                    return;
+                }
+                
+                // Here you would typically make an API call to verify OTP
+                console.log('Verifying OTP:', otp);
+                
+                // Show success message
+                successMessage.classList.add('show');
+                
+                // Store verification status
+                localStorage.setItem('aadharVerified', 'true');
+                
+                // Redirect after a short delay
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 1500);
+            }
+        }
+
+        // Handle OTP resend
+        function resendOTP() {
+            const aadharNumber = aadharInput.value;
+            
+            if (!aadharNumber || aadharNumber.length !== 12 || !/^\d{12}$/.test(aadharNumber)) {
+                aadharError.textContent = 'Please enter a valid 12-digit Aadhar number';
+                aadharError.classList.add('show');
+                return;
+            }
+            
+            // Here you would typically make an API call to resend OTP
+            console.log('Resending OTP for Aadhar:', aadharNumber);
+            
+            // Clear previous OTP inputs
+            otpInputs.forEach(input => input.value = '');
+            otpInputs[0].focus();
+            
+            startOTPTimer();
+        }
+    </script>
+</body>
+</html> 

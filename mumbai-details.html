@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mumbai - Maharashtra Travel Community</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/destination-details.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="destination-container">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <img src="images/destinations/mumbai.jpeg" alt="Mumbai Skyline">
+            <div class="hero-content">
+                <h1>Mumbai</h1>
+                <p>The City of Dreams</p>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Overview -->
+            <section class="overview">
+                <h2>Overview</h2>
+                <p>Mumbai, the financial capital of India, is a city of contrasts where tradition meets modernity. From the iconic Gateway of India to the bustling local trains, Mumbai offers a unique blend of experiences.</p>
+            </section>
+
+            <!-- Key Attractions -->
+            <section class="attractions">
+                <h2>Key Attractions</h2>
+                <div class="attraction-grid">
+                    <div class="attraction-card">
+                        <img src="images/attractions/gateway-of-india.jpg" alt="Gateway of India">
+                        <h3>Gateway of India</h3>
+                        <p>Iconic monument overlooking the Arabian Sea</p>
+                    </div>
+                    <div class="attraction-card">
+                        <img src="images/attractions/marine-drive.jpg" alt="Marine Drive">
+                        <h3>Marine Drive</h3>
+                        <p>Queen's Necklace - 3.6km long promenade</p>
+                    </div>
+                    <div class="attraction-card">
+                        <img src="images/attractions/juhu-beach.jpg" alt="Juhu Beach">
+                        <h3>Juhu Beach</h3>
+                        <p>Popular beach with street food and activities</p>
+                    </div>
+                    <div class="attraction-card">
+                        <img src="images/attractions/elephanta-caves.jpg" alt="Elephanta Caves">
+                        <h3>Elephanta Caves</h3>
+                        <p>Ancient rock-cut caves on Elephanta Island</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Travel Tips -->
+            <section class="travel-tips">
+                <h2>Travel Tips</h2>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <i class="fas fa-calendar"></i>
+                        <h3>Best Time to Visit</h3>
+                        <p>October to March (Winter)</p>
+                    </div>
+                    <div class="tip-card">
+                        <i class="fas fa-train"></i>
+                        <h3>Getting Around</h3>
+                        <p>Local trains, Metro, Taxis, Auto-rickshaws</p>
+                    </div>
+                    <div class="tip-card">
+                        <i class="fas fa-hotel"></i>
+                        <h3>Accommodation</h3>
+                        <p>Range from luxury hotels to budget stays</p>
+                    </div>
+                    <div class="tip-card">
+                        <i class="fas fa-utensils"></i>
+                        <h3>Local Cuisine</h3>
+                        <p>Vada Pav, Pav Bhaji, Bhel Puri</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Interactive Elements -->
+            <section class="interactive-elements">
+                <div class="action-buttons">
+                    <button class="btn view-map" onclick="showMap()">
+                        <i class="fas fa-map-marked-alt"></i> View Map
+                    </button>
+                    <button class="btn join-group" onclick="showJoinGroupModal()">
+                        <i class="fas fa-users"></i> Join Travel Group
+                    </button>
+                    <button class="btn share" onclick="shareDestination()">
+                        <i class="fas fa-share-alt"></i> Share
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/destination-details.js"></script>
+</body>
+</html> 

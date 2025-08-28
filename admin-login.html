@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Maharashtra Travel Community</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin-login.css">
+    <link rel="stylesheet" href="css/admin-users.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="login-container">
+            <div class="logo">
+                <h1>Admin Login</h1>
+                <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back</a>
+            </div>
+            
+            <div class="form-container">
+                <h2>Secure Admin Access</h2>
+                <form onsubmit="return handleAdminLogin(event)">
+                    <div class="form-group">
+                        <i class="fas fa-user-shield"></i>
+                        <input type="text" placeholder="Admin Username" required>
+                    </div>
+                    <div class="form-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" placeholder="Admin Password" required>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Login to Admin Panel
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="js/admin-login.js"></script>
+</body>
+</html> 

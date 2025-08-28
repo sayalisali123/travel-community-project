@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Event - Maharashtra Travel Community</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/collaborator.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .event-details-container {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .event-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .event-title {
+            font-size: 2rem;
+            color: #333;
+        }
+
+        .event-status {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        .event-status.upcoming { background: #e3f2fd; color: #1976d2; }
+        .event-status.active { background: #e8f5e9; color: #2e7d32; }
+        .event-status.past { background: #ffebee; color: #c62828; }
+
+        .event-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .event-info-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+        }
+
+        .event-info-card h3 {
+            color: #333;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .event-info-card h3 i {
+            color: #1976d2;
+        }
+
+        .event-photos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .event-photo {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .event-meta {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .meta-item i {
+            color: #1976d2;
+        }
+
+        .itinerary-day {
+            border-left: 2px solid #1976d2;
+            padding-left: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .itinerary-day h4 {
+            color: #1976d2;
+            margin-bottom: 0.5rem;
+        }
+
+        .meal-tags {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .meal-tag {
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.875rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .action-btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-edit {
+            background: #1976d2;
+            color: white;
+            border: none;
+        }
+
+        .btn-delete {
+            background: #ffebee;
+            color: #c62828;
+            border: 1px solid #c62828;
+        }
+
+        .btn-back {
+            background: #f5f5f5;
+            color: #333;
+            border: none;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <img src="images/weblogo.webp" alt="Logo" class="logo">
+                <h3>Collaborator Panel</h3>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="collaborator-dashboard.html" class="nav-link">
+                            <i class="fas fa-home"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="active">
+                        <a href="#events" class="nav-link">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>My Events</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="create-event.html" class="nav-link">
+                            <i class="fas fa-plus-circle"></i>
+                            <span>Create New Event</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#bookings" class="nav-link">
+                            <i class="fas fa-ticket-alt"></i>
+                            <span>Bookings</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#profile" class="nav-link">
+                            <i class="fas fa-user-circle"></i>
+                            <span>Profile</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#notifications" class="nav-link">
+                            <i class="fas fa-bell"></i>
+                            <span>Notifications</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#payments" class="nav-link">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span>Payments</span>
+                        </a>
+                    </li>
+                    <li class="logout">
+                        <a href="collaborator-login.html" class="nav-link">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Logout</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <header class="top-header">
+                <div class="header-left">
+                    <button id="sidebar-toggle" class="sidebar-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h2>Event Details</h2>
+                </div>
+                <div class="header-right">
+                    <div class="user-info">
+                        <img src="images/profile-placeholder.jpg" alt="Profile" class="profile-img">
+                        <span class="user-name" id="agencyName">Loading...</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="event-details-container">
+                <div class="event-header">
+                    <h1 class="event-title" id="eventTitle">Loading...</h1>
+                    <span class="event-status" id="eventStatus">Loading...</span>
+                </div>
+
+                <div class="event-grid">
+                    <div class="main-info">
+                        <div class="event-info-card">
+                            <h3><i class="fas fa-info-circle"></i> Event Information</h3>
+                            <div class="event-meta">
+                                <div class="meta-item">
+                                    <i class="fas fa-calendar"></i>
+                                    <span id="eventDate">Loading...</span>
+                                </div>
+                                <div class="meta-item">
+                                    <i class="fas fa-clock"></i>
+                                    <span id="eventTime">Loading...</span>
+                                </div>
+                                <div class="meta-item">
+                                    <i class="fas fa-users"></i>
+                                    <span id="maxParticipants">Loading...</span>
+                                </div>
+                                <div class="meta-item">
+                                    <i class="fas fa-rupee-sign"></i>
+                                    <span id="eventPrice">Loading...</span>
+                                </div>
+                            </div>
+                            <p id="eventDescription">Loading...</p>
+                        </div>
+
+                        <div class="event-info-card">
+                            <h3><i class="fas fa-route"></i> Itinerary</h3>
+                            <div id="itineraryContainer">Loading...</div>
+                        </div>
+
+                        <div class="event-info-card">
+                            <h3><i class="fas fa-image"></i> Event Photos</h3>
+                            <div class="event-photos" id="eventPhotos">
+                                <!-- Photos will be loaded dynamically -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="side-info">
+                        <div class="event-info-card">
+                            <h3><i class="fas fa-tag"></i> Offers & Discounts</h3>
+                            <div id="offersContent">Loading...</div>
+                        </div>
+
+                        <div class="event-info-card">
+                            <h3><i class="fas fa-clipboard-list"></i> Guidelines</h3>
+                            <div id="guidelinesContent">Loading...</div>
+                        </div>
+
+                        <div class="event-info-card">
+                            <h3><i class="fas fa-list-check"></i> Requirements</h3>
+                            <div id="requirementsContent">Loading...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="action-btn btn-back" onclick="window.location.href='collaborator-dashboard.html'">
+                        <i class="fas fa-arrow-left"></i> Back to Dashboard
+                    </button>
+                    <button class="action-btn btn-edit" id="editEventBtn">
+                        <i class="fas fa-edit"></i> Edit Event
+                    </button>
+                    <button class="action-btn btn-delete" id="deleteEventBtn">
+                        <i class="fas fa-trash"></i> Delete Event
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/view-event.js"></script>
+</body>
+</html> 

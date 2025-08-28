@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Maharashtra Travel Community</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin-dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <img src="images/logo.svg" alt="Logo" class="logo">
+                <h2>Admin Panel</h2>
+            </div>
+
+            <div class="admin-profile">
+                <div class="admin-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="admin-info">
+                    <h3 class="admin-name">Krutika</h3>
+                    <span class="admin-role">Administrator</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item active">
+                        <a href="#dashboard">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#users">
+                            <i class="fas fa-users"></i>
+                            <span>Users & Collaborators</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#verification">
+                            <i class="fas fa-id-card"></i>
+                            <span>Aadhar Verification</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#stats">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Community Stats</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#chat">
+                            <i class="fas fa-comments"></i>
+                            <span>Chat Management</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#settings">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <a href="#" class="logout-btn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="header-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search anything...">
+                </div>
+                <div class="header-actions">
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </button>
+                    <button class="help-btn">
+                        <i class="fas fa-question-circle"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <!-- Quick Stats -->
+                <div class="quick-stats">
+                    <div class="stat-card primary">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3>Total Users</h3>
+                            <p class="stat-number">150</p>
+                            <span class="stat-change positive">+12% this month</span>
+                        </div>
+                    </div>
+                    <div class="stat-card success">
+                        <div class="stat-icon">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3>Collaborators</h3>
+                            <p class="stat-number">25</p>
+                            <span class="stat-change positive">+5% this month</span>
+                        </div>
+                    </div>
+                    <div class="stat-card warning">
+                        <div class="stat-icon">
+                            <i class="fas fa-id-card"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3>Pending Verifications</h3>
+                            <p class="stat-number">10</p>
+                            <span class="stat-change neutral">No change</span>
+                        </div>
+                    </div>
+                    <div class="stat-card info">
+                        <div class="stat-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3>Active Chats</h3>
+                            <p class="stat-number">45</p>
+                            <span class="stat-change positive">+8% this week</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Sections -->
+                <div class="dashboard-sections">
+                    <!-- Recent Activity Section -->
+                    <section class="dashboard-section">
+                        <div class="section-header">
+                            <h2>Recent Activity</h2>
+                            <button class="view-all-btn">View All</button>
+                        </div>
+                        <div class="activity-list">
+                            <!-- Activity items will be populated dynamically -->
+                        </div>
+                    </section>
+
+                    <!-- Latest Verifications -->
+                    <section class="dashboard-section">
+                        <div class="section-header">
+                            <h2>Latest Verifications</h2>
+                            <div class="section-actions">
+                                <button class="action-btn success">Approve All</button>
+                                <button class="action-btn danger">Reject All</button>
+                            </div>
+                        </div>
+                        <div class="verification-list">
+                            <!-- Verification items will be populated dynamically -->
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Data Tables Section -->
+                <div class="data-section">
+                    <div class="section-header">
+                        <h2>Member Management</h2>
+                        <div class="table-actions">
+                            <select class="filter-select">
+                                <option value="all">All Members</option>
+                                <option value="users">Users Only</option>
+                                <option value="collaborators">Collaborators Only</option>
+                            </select>
+                            <button class="action-btn primary">
+                                <i class="fas fa-plus"></i> Add New
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Type</th>
+                                    <th>Status</th>
+                                    <th>Join Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Table data will be populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/admin-dashboard.js"></script>
+</body>
+</html> 

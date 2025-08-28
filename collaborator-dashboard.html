@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collaborator Dashboard - Maharashtra Travel Community</title>
+    <link rel="stylesheet" href="css/collaborator.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <img src="images/weblogo.webp" alt="Logo" class="logo">
+                <h3>Collaborator Panel</h3>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <h4>MAIN MENU</h4>
+                    <ul>
+                        <li class="active">
+                            <a href="collaborator-dashboard.html" class="nav-link">
+                                <i class="fas fa-home"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#analytics" class="nav-link">
+                                <i class="fas fa-chart-line"></i>
+                                <span>Analytics</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <h4>TOUR MANAGEMENT</h4>
+                    <ul>
+                        <li>
+                            <a href="create-tour.html" class="nav-link">
+                                <i class="fas fa-plus-circle"></i>
+                                <span>Create Tour</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="created-tours.html" class="nav-link">
+                                <i class="fas fa-list-alt"></i>
+                                <span>Created Tours</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#tours" class="nav-link">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>My Tours</span>
+                                <span class="badge">5</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#bookings" class="nav-link">
+                                <i class="fas fa-ticket-alt"></i>
+                                <span>Bookings</span>
+                                <span class="badge badge-warning">3</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <h4>ACCOUNT</h4>
+                    <ul>
+                        <li>
+                            <a href="collaborator-profile.html" class="nav-link">
+                                <i class="fas fa-user-circle"></i>
+                                <span>Profile</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="collaborator-settings.html" class="nav-link">
+                                <i class="fas fa-cog"></i>
+                                <span>Settings</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <h4>SUPPORT</h4>
+                    <ul>
+                        <li>
+                            <a href="help-center.html" class="nav-link">
+                                <i class="fas fa-question-circle"></i>
+                                <span>Help Center</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="collaborator-login.html" class="nav-link">
+                                <i class="fas fa-sign-out-alt"></i>
+                                <span>Logout</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="top-header">
+                <div class="header-left">
+                    <button id="sidebar-toggle" class="sidebar-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h2>Dashboard</h2>
+                </div>
+                <div class="header-right">
+                    <div class="user-info">
+                        <span class="user-name" id="agencyName">Agency Name</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Overview -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(52, 152, 219, 0.1); color: #3498db;">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3>5</h3>
+                        <p>Total Tours</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(46, 204, 113, 0.1); color: #2ecc71;">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3>128</h3>
+                        <p>Total Bookings</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(155, 89, 182, 0.1); color: #9b59b6;">
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3>₹24,500</h3>
+                        <p>Revenue</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(241, 196, 15, 0.1); color: #f1c40f;">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3>4.8</h3>
+                        <p>Average Rating</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Tours Section -->
+            <div class="content-section">
+                <div class="section-header">
+                    <div class="header-left">
+                        <h2>Recent Tours</h2>
+                        <p>Overview of your latest tours</p>
+                    </div>
+                    <div class="header-actions">
+                        <a href="create-tour.html" class="btn-primary">
+                            <i class="fas fa-plus"></i>
+                            Create Tour
+                        </a>
+                    </div>
+                </div>
+                <div class="tours-grid" id="recentTours">
+                    <!-- Tours will be loaded dynamically -->
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="content-section">
+                <div class="section-header">
+                    <div class="header-left">
+                        <h2>Recent Activity</h2>
+                        <p>Latest updates and notifications</p>
+                    </div>
+                </div>
+                <div class="activity-list" id="recentActivity">
+                    <!-- Activity items will be loaded dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/collaborator-dashboard.js"></script>
+</body>
+</html> 

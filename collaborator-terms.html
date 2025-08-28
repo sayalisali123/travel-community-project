@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms & Conditions - Maharashtra Travel Community</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/collaborator.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow-x: hidden;
+        }
+        .container {
+            min-height: 100vh;
+            width: 100vw;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+        }
+        .terms-container {
+            width: 100%;
+            max-width: 800px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin: 20px;
+        }
+        .terms-scroll {
+            max-height: 60vh;
+            overflow-y: auto;
+            padding-right: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #eee;
+            border-radius: 5px;
+            padding: 15px;
+        }
+        @media (max-width: 600px) {
+            .terms-container {
+                padding: 20px;
+                margin: 10px;
+            }
+            .terms-scroll {
+                max-height: 50vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="terms-container">
+            <div class="terms-header">
+                <h2>Welcome to Collaborator Registration</h2>
+                <div class="step-indicator">Step 1 of 2: Terms & Conditions</div>
+            </div>
+            
+            <div class="terms-scroll">
+                <div class="terms-section">
+                    <h3>1. Introduction</h3>
+                    <p>Welcome to Maharashtra Travel Community's Collaborator Program. By becoming a collaborator, you agree to these terms and conditions.</p>
+                </div>
+
+                <div class="terms-section">
+                    <h3>2. Eligibility</h3>
+                    <ul>
+                        <li>Must be a registered travel agency or tour operator</li>
+                        <li>Must have valid business registration and licenses</li>
+                        <li>Must have minimum 2 years of experience in travel industry</li>
+                        <li>Must maintain good standing with local authorities</li>
+                    </ul>
+                </div>
+
+                <div class="terms-section">
+                    <h3>3. Responsibilities</h3>
+                    <ul>
+                        <li>Provide accurate and detailed event information</li>
+                        <li>Maintain high standards of service quality</li>
+                        <li>Respond to customer inquiries promptly</li>
+                        <li>Follow safety guidelines and regulations</li>
+                        <li>Keep event listings up to date</li>
+                    </ul>
+                </div>
+
+                <div class="terms-section">
+                    <h3>4. Revenue Sharing</h3>
+                    <ul>
+                        <li>Platform fee: 10% of total booking amount</li>
+                        <li>Payments processed within 7 business days</li>
+                        <li>Minimum payout threshold: ₹5,000</li>
+                        <li>Taxes and charges as per applicable laws</li>
+                    </ul>
+                </div>
+
+                <div class="terms-section">
+                    <h3>5. Quality Standards</h3>
+                    <ul>
+                        <li>Maintain minimum 4.5/5 rating</li>
+                        <li>Respond to reviews within 24 hours</li>
+                        <li>Regular quality audits by platform</li>
+                        <li>Compliance with local tourism guidelines</li>
+                    </ul>
+                </div>
+
+                <div class="terms-section">
+                    <h3>6. Termination</h3>
+                    <ul>
+                        <li>Platform reserves right to terminate for violations</li>
+                        <li>30-day notice for non-performance</li>
+                        <li>Immediate termination for serious violations</li>
+                        <li>Appeal process available</li>
+                    </ul>
+                </div>
+
+                <div class="terms-section">
+                    <h3>7. Confidentiality</h3>
+                    <ul>
+                        <li>Protect customer information</li>
+                        <li>Maintain platform's proprietary data</li>
+                        <li>Non-disclosure of pricing strategies</li>
+                        <li>Data protection compliance</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="checkbox-container">
+                <input type="checkbox" id="acceptTerms" required>
+                <label for="acceptTerms">I have read and agree to the Terms & Conditions</label>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="btn-cancel" onclick="window.location.href='index.html'">Back to Home</button>
+                <button type="button" class="proceed-btn" id="proceedBtn" disabled>Proceed to Registration</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/collaborator-terms.js"></script>
+</body>
+</html> 

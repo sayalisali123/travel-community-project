@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attraction Details</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .attraction-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .back-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .back-btn:hover {
+            background: #2980b9;
+        }
+
+        .attraction-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .attraction-info {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .main-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .sidebar {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            height: fit-content;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .section p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .highlights {
+            list-style: none;
+            padding: 0;
+        }
+
+        .highlights li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            color: #34495e;
+        }
+
+        .highlights i {
+            color: #27ae60;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: #666;
+        }
+
+        .info-item i {
+            color: #3498db;
+            width: 20px;
+        }
+
+        .related-groups {
+            margin-top: 30px;
+        }
+
+        .group-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .group-card h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .group-card p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .join-btn {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .join-btn:hover {
+            background: #219a52;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 20px;
+        }
+
+        .rating i {
+            color: #f1c40f;
+        }
+
+        .rating span {
+            color: #666;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="attraction-header">
+            <h1 id="attractionTitle">Loading...</h1>
+            <button class="back-btn" onclick="window.location.href='destination-details.html'">
+                <i class="fas fa-arrow-left"></i> Back to Destination
+            </button>
+        </div>
+
+        <img id="attractionImage" src="" alt="" class="attraction-image">
+
+        <div class="attraction-info">
+            <div class="main-content">
+                <div class="section">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span>(4.5/5 from 2,345 visitors)</span>
+                    </div>
+                    <p id="attractionDescription"></p>
+                </div>
+
+                <div class="section">
+                    <h2>Highlights</h2>
+                    <ul class="highlights" id="attractionHighlights">
+                        <!-- Highlights will be added here -->
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h2>Best Time to Visit</h2>
+                    <p id="bestTime"></p>
+                </div>
+            </div>
+
+            <div class="sidebar">
+                <div class="section">
+                    <h2>Quick Info</h2>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <span id="timings"></span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-ticket-alt"></i>
+                        <span id="entryFee"></span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span id="location"></span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-subway"></i>
+                        <span id="transportation"></span>
+                    </div>
+                </div>
+
+                <div class="related-groups">
+                    <h2>Related Groups</h2>
+                    <div class="group-card">
+                        <h3>Photography Enthusiasts</h3>
+                        <p>Join fellow photographers to capture the best shots</p>
+                        <button class="join-btn" onclick="joinGroup('photography')">Join Group</button>
+                    </div>
+                    <div class="group-card">
+                        <h3>Heritage Explorers</h3>
+                        <p>Discover the historical significance with experts</p>
+                        <button class="join-btn" onclick="joinGroup('heritage')">Join Group</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Attraction data
+        const attractions = {
+            'gateway': {
+                title: 'Gateway of India',
+                image: 'images/gateway-of-india.jpg',
+                description: 'The Gateway of India is an arch-monument built in the early 20th century in the city of Mumbai. Located on the waterfront in Apollo Bunder area in South Mumbai, the monument was erected to commemorate the landing of King George V and Queen Mary at Apollo Bunder when they visited India in 1911.',
+                highlights: [
+                    'Iconic Indo-Saracenic architectural style',
+                    'Beautiful view of Arabian Sea',
+                    'Boat rides to Elephanta Caves',
+                    'Rich historical significance',
+                    'Popular photography spot'
+                ],
+                bestTime: 'Early morning or evening for the best views and pleasant weather. Sunrise and sunset offer spectacular photo opportunities.',
+                timings: 'Open 24 hours',
+                entryFee: 'Free',
+                location: 'Apollo Bunder, Colaba, Mumbai',
+                transportation: 'Nearest station: Churchgate (Western Line)'
+            },
+            'marine': {
+                title: 'Marine Drive',
+                image: 'images/marine-drive.jpg',
+                description: 'Marine Drive is a 3.6-kilometer-long boulevard in South Mumbai that stretches north from Nariman Point to Malabar Hill. Nicknamed the "Queen\'s Necklace" for its stunning nighttime view when the street lights create a glowing string of pearls effect.',
+                highlights: [
+                    'Spectacular sunset views',
+                    'Famous Queen\'s Necklace night view',
+                    'Popular jogging and walking track',
+                    'Art Deco buildings along the stretch',
+                    'Perfect spot for evening relaxation'
+                ],
+                bestTime: 'Evening time to witness the beautiful sunset and the illuminated Queen\'s Necklace view.',
+                timings: 'Open 24 hours',
+                entryFee: 'Free',
+                location: 'Netaji Subhash Chandra Bose Road, Mumbai',
+                transportation: 'Nearest station: Churchgate (Western Line)'
+            },
+            'juhu': {
+                title: 'Juhu Beach',
+                image: 'images/juhu-beach.jpg',
+                description: 'Juhu Beach is one of the most famous beaches in Mumbai. It is known for its celebrity homes, street food, and the vibrant atmosphere throughout the day. The beach is a popular tourist attraction and a favorite spot for locals to unwind.',
+                highlights: [
+                    'Famous street food varieties',
+                    'Celebrity homes nearby',
+                    'Beautiful sunset views',
+                    'Horse riding activities',
+                    'Various food stalls and vendors'
+                ],
+                bestTime: 'Early morning for peaceful walks or evening for the vibrant atmosphere and street food.',
+                timings: 'Open 24 hours',
+                entryFee: 'Free',
+                location: 'Juhu, Mumbai',
+                transportation: 'Nearest station: Vile Parle (Western Line)'
+            },
+            'elephanta': {
+                title: 'Elephanta Caves',
+                image: 'images/elephanta-caves.jpg',
+                description: 'The Elephanta Caves are a UNESCO World Heritage Site and a collection of cave temples predominantly dedicated to the Hindu god Shiva. These caves are located on Elephanta Island in Mumbai Harbour.',
+                highlights: [
+                    'Ancient rock-cut temples',
+                    'UNESCO World Heritage Site',
+                    'Magnificent sculptures',
+                    'Beautiful ferry ride',
+                    'Rich historical significance'
+                ],
+                bestTime: 'November to March when the weather is pleasant. Avoid monsoon season.',
+                timings: '9:00 AM to 5:30 PM (Closed on Mondays)',
+                entryFee: 'INR 40 for Indians, INR 600 for foreigners',
+                location: 'Elephanta Island, Mumbai Harbour',
+                transportation: 'Ferry from Gateway of India'
+            }
+        };
+
+        // Get attraction ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const attractionId = urlParams.get('id');
+
+        // Load attraction data
+        function loadAttractionData() {
+            const attraction = attractions[attractionId];
+            if (!attraction) {
+                window.location.href = 'destination-details.html';
+                return;
+            }
+
+            document.getElementById('attractionTitle').textContent = attraction.title;
+            document.getElementById('attractionImage').src = attraction.image;
+            document.getElementById('attractionImage').alt = attraction.title;
+            document.getElementById('attractionDescription').textContent = attraction.description;
+            
+            // Load highlights
+            const highlightsList = document.getElementById('attractionHighlights');
+            highlightsList.innerHTML = attraction.highlights.map(highlight => 
+                `<li><i class="fas fa-check-circle"></i>${highlight}</li>`
+            ).join('');
+
+            document.getElementById('bestTime').textContent = attraction.bestTime;
+            document.getElementById('timings').textContent = attraction.timings;
+            document.getElementById('entryFee').textContent = attraction.entryFee;
+            document.getElementById('location').textContent = attraction.location;
+            document.getElementById('transportation').textContent = attraction.transportation;
+        }
+
+        // Join group function
+        function joinGroup(groupType) {
+            // Store current attraction ID
+            localStorage.setItem('currentAttraction', attractionId);
+            
+            // Show success notification
+            showNotification('Successfully joined the group!', 'success');
+            
+            // Redirect to group chat after a brief delay
+            setTimeout(() => {
+                window.location.href = `group-chat.html?group=${groupType}&attractionId=${attractionId}`;
+            }, 1000);
+        }
+
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            notification.style.position = 'fixed';
+            notification.style.top = '20px';
+            notification.style.right = '20px';
+            notification.style.padding = '15px 25px';
+            notification.style.background = '#27ae60';
+            notification.style.color = 'white';
+            notification.style.borderRadius = '5px';
+            notification.style.zIndex = '1000';
+            document.body.appendChild(notification);
+
+            setTimeout(() => notification.remove(), 3000);
+        }
+
+        // Load data when page loads
+        window.onload = loadAttractionData;
+    </script>
+</body>
+</html> 

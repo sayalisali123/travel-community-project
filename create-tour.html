@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Tour - Maharashtra Travel Community</title>
+    <link rel="stylesheet" href="css/collaborator.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <img src="images/weblogo.webp" alt="Logo" class="logo">
+                <h3>Collaborator Panel</h3>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <h4>MAIN MENU</h4>
+                    <ul>
+                        <li>
+                            <a href="collaborator-dashboard.html" class="nav-link">
+                                <i class="fas fa-home"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#analytics" class="nav-link">
+                                <i class="fas fa-chart-line"></i>
+                                <span>Analytics</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <h4>TOUR MANAGEMENT</h4>
+                    <ul>
+                        <li class="active">
+                            <a href="create-tour.html" class="nav-link active">
+                                <i class="fas fa-plus-circle"></i>
+                                <span>Create Tour</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="my-tours.html" class="nav-link">
+                                <i class="fas fa-list-alt"></i>
+                                <span>My Tours</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="bookings.html" class="nav-link">
+                                <i class="fas fa-calendar-check"></i>
+                                <span>Bookings</span>
+                                <span class="badge">3</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <h4>ACCOUNT</h4>
+                    <ul>
+                        <li>
+                            <a href="collaborator-profile.html" class="nav-link">
+                                <i class="fas fa-user-circle"></i>
+                                <span>Profile</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="collaborator-settings.html" class="nav-link">
+                                <i class="fas fa-cog"></i>
+                                <span>Settings</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <h4>SUPPORT</h4>
+                    <ul>
+                        <li>
+                            <a href="help-center.html" class="nav-link">
+                                <i class="fas fa-question-circle"></i>
+                                <span>Help Center</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="collaborator-login.html" class="nav-link">
+                                <i class="fas fa-sign-out-alt"></i>
+                                <span>Logout</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="form-container">
+                <div class="form-header">
+                    <h2>Create New Tour</h2>
+                    <p>Fill in the details to create a new tour package</p>
+                </div>
+
+                <form class="tour-form" id="tourForm">
+                    <!-- Basic Information -->
+                    <div class="form-group">
+                        <label for="tourTitle">Tour Title*</label>
+                        <input type="text" id="tourTitle" name="tourTitle" required placeholder="Enter tour title">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="tourDate">Tour Date*</label>
+                            <input type="date" id="tourDate" name="tourDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="duration">Duration (Days)*</label>
+                            <input type="number" id="duration" name="duration" required min="1" placeholder="Enter number of days">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="location">Location*</label>
+                            <input type="text" id="location" name="location" required placeholder="Enter tour location">
+                        </div>
+                        <div class="form-group">
+                            <label for="category">Category*</label>
+                            <select id="category" name="category" required>
+                                <option value="">Select category</option>
+                                <option value="trekking">Trekking</option>
+                                <option value="sightseeing">Sightseeing</option>
+                                <option value="adventure">Adventure</option>
+                                <option value="cultural">Cultural</option>
+                                <option value="religious">Religious</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="capacity">Capacity*</label>
+                            <input type="number" id="capacity" name="capacity" required min="1" placeholder="Enter maximum participants">
+                        </div>
+                        <div class="form-group">
+                            <label for="price">Price per Person (₹)*</label>
+                            <div class="price-input">
+                                <input type="number" id="price" name="price" required min="0" placeholder="Enter price">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Tour Description*</label>
+                        <textarea id="description" name="description" required rows="4" placeholder="Enter detailed description of the tour"></textarea>
+                    </div>
+
+                    <!-- Tour Media -->
+                    <div class="form-group">
+                        <label>Tour Images & Videos</label>
+                        <div class="file-input-container">
+                            <input type="file" id="tourMedia" name="tourMedia" accept="image/*,video/*" multiple>
+                            <div class="file-input-label">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <span>Click to upload images and videos</span>
+                                <p class="file-input-hint">Supports: JPG, PNG, MP4, WebM (Max 5 files)</p>
+                            </div>
+                        </div>
+                        <div class="media-preview" id="mediaPreview">
+                            <div class="placeholder">
+                                <i class="fas fa-photo-video"></i>
+                                <p>No media selected</p>
+                                <span class="hint">Upload images and videos to showcase your tour</span>
+                            </div>
+                        </div>
+                        <div class="selected-files" id="selectedFiles">
+                            <!-- Selected files will be listed here -->
+                        </div>
+                    </div>
+
+                    <!-- Itinerary Section -->
+                    <div class="itinerary-section">
+                        <h3>Itinerary Details</h3>
+                        <div id="itineraryContainer">
+                            <!-- Day 1 -->
+                            <div class="day-container">
+                                <h4>
+                                    <i class="fas fa-calendar-day"></i>
+                                    Day 1
+                                </h4>
+                                <textarea name="itinerary_day_1" placeholder="Enter detailed itinerary for Day 1" required></textarea>
+                            </div>
+                        </div>
+                        <button type="button" id="addDay" class="btn-secondary">
+                            <i class="fas fa-plus"></i>
+                            Add Another Day
+                        </button>
+                    </div>
+
+                    <!-- Form Actions -->
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="window.location.href='collaborator-dashboard.html'">
+                            Cancel
+                        </button>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-check"></i>
+                            Create Tour
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/create-tour.js"></script>
+</body>
+</html> 

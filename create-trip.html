@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create New Trip - Pack & Meet</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .create-trip-container {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin: 20px;
+            max-width: 800px;
+            margin: 20px auto;
+        }
+
+        .create-trip-header {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .create-trip-header h1 {
+            color: #2c3e50;
+            margin: 0;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        .date-inputs {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .date-inputs .form-group {
+            flex: 1;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .submit-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .cancel-btn {
+            background: #f5f6fa;
+            color: #2c3e50;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .cancel-btn:hover {
+            background: #e1e4ea;
+            transform: translateY(-2px);
+        }
+
+        .main-content {
+            width: 100%;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="main-content">
+            <div class="create-trip-container">
+                <div class="create-trip-header">
+                    <h1>Create New Trip</h1>
+                </div>
+                <form id="createTripForm">
+                    <div class="form-group">
+                        <label for="title">Trip Title</label>
+                        <input type="text" id="title" name="title" required placeholder="Enter trip title">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="destination">Destination</label>
+                        <input type="text" id="destination" name="destination" required placeholder="Enter destination">
+                    </div>
+
+                    <div class="date-inputs">
+                        <div class="form-group">
+                            <label for="startDate">Start Date</label>
+                            <input type="date" id="startDate" name="startDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="endDate">End Date</label>
+                            <input type="date" id="endDate" name="endDate" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="participants">Number of Participants</label>
+                        <input type="number" id="participants" name="participants" required min="1" value="1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="itinerary">Itinerary</label>
+                        <textarea id="itinerary" name="itinerary" required placeholder="Enter day-by-day itinerary&#10;Example:&#10;Day 1: Arrival and sightseeing&#10;Day 2: Adventure activities&#10;Day 3: Departure"></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-save"></i> Create Trip
+                        </button>
+                        <button type="button" class="cancel-btn" onclick="window.location.href='my-trips.html'">
+                            <i class="fas fa-times"></i> Cancel
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('createTripForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const title = document.getElementById('title').value;
+            const destination = document.getElementById('destination').value;
+            const startDate = document.getElementById('startDate').value;
+            const endDate = document.getElementById('endDate').value;
+            const participants = document.getElementById('participants').value;
+            const itinerary = document.getElementById('itinerary').value;
+
+            // Create new trip object
+            const newTrip = {
+                id: 'trip' + Date.now(),
+                title,
+                destination,
+                startDate,
+                endDate,
+                status: 'upcoming',
+                participants: parseInt(participants),
+                itinerary
+            };
+
+            // Get existing trips from localStorage
+            const trips = JSON.parse(localStorage.getItem('userTrips')) || [];
+
+            // Add new trip
+            trips.push(newTrip);
+
+            // Save back to localStorage
+            localStorage.setItem('userTrips', JSON.stringify(trips));
+
+            // Show success message
+            alert('Trip created successfully!');
+
+            // Redirect back to my trips page
+            window.location.href = 'my-trips.html';
+        });
+
+        // Set minimum date for start date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('startDate').min = today;
+
+        // Update end date minimum when start date changes
+        document.getElementById('startDate').addEventListener('change', function() {
+            document.getElementById('endDate').min = this.value;
+        });
+    </script>
+</body>
+</html> 

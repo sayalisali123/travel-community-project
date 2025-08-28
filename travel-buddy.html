@@ -1,0 +1,18 @@
+<script>
+    // Add interactivity to buttons
+    document.querySelector('.connect-btn').addEventListener('click', function() {
+        window.location.href = 'connection-request.html';
+    });
+
+    document.querySelector('.message-btn').addEventListener('click', function() {
+        alert('Chat feature coming soon!');
+    });
+
+    // Make trip items clickable
+    document.querySelectorAll('.trip-item').forEach(item => {
+        item.style.cursor = 'pointer';
+        item.addEventListener('click', function() {
+            alert('Trip details coming soon!');
+        });
+    });
+</script> 

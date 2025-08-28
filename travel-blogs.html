@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Blogs - Pack & Meet</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/travel-blogs.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Rich Text Editor -->
+    <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+    <script src="https://cdn.quilljs.com/1.3.6/quill.min.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <img src="images/logo.png" alt="Logo" class="logo">
+                <h2>P&M</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="dashboard.html"><i class="fas fa-home"></i> Home</a>
+                    </li>
+                    <li>
+                        <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+                    </li>
+                    <li>
+                        <a href="my-trips.html"><i class="fas fa-map-marked-alt"></i> My Trips</a>
+                    </li>
+                    <li>
+                        <a href="travel-buddies.html"><i class="fas fa-users"></i> Travel Buddies</a>
+                    </li>
+                    <li>
+                        <a href="chat-rooms.html"><i class="fas fa-comments"></i> Chat Rooms</a>
+                    </li>
+                    <li class="active">
+                        <a href="travel-blogs.html"><i class="fas fa-blog"></i> Travel Blogs</a>
+                    </li>
+                    <li>
+                        <a href="emergency.html"><i class="fas fa-ambulance"></i> Emergency</a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search blogs...">
+                </div>
+                <div class="top-bar-actions">
+                    <div class="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <div class="user-profile">
+                        <img src="images/profile.jpg" alt="Profile">
+                        <span>John Doe</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Blogs Content -->
+            <div class="blogs-container">
+                <!-- Header Section -->
+                <div class="blogs-header">
+                    <h2>Travel Blogs</h2>
+                    <button class="create-blog-btn" onclick="openCreateBlogModal()">
+                        <i class="fas fa-plus"></i> Create New Blog
+                    </button>
+                </div>
+
+                <!-- Filters Section -->
+                <div class="blogs-filters">
+                    <div class="filter-group">
+                        <select id="destinationFilter" onchange="filterBlogs()">
+                            <option value="">All Destinations</option>
+                            <option value="mumbai">Mumbai</option>
+                            <option value="pune">Pune</option>
+                            <option value="lonavala">Lonavala</option>
+                            <option value="mahabaleshwar">Mahabaleshwar</option>
+                            <option value="alibaug">Alibaug</option>
+                            <option value="nashik">Nashik</option>
+                            <option value="aurangabad">Aurangabad</option>
+                            <option value="kolhapur">Kolhapur</option>
+                            <option value="ratnagiri">Ratnagiri</option>
+                            <option value="sindhudurg">Sindhudurg</option>
+                            <option value="matheran">Matheran</option>
+                            <option value="shirdi">Shirdi</option>
+                            <option value="nagpur">Nagpur</option>
+                            <option value="panchgani">Panchgani</option>
+                            <option value="khandala">Khandala</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <input type="text" id="tagFilter" placeholder="Search by tags...">
+                    </div>
+                    <div class="filter-group">
+                        <select id="sortFilter" onchange="filterBlogs()">
+                            <option value="recent">Most Recent</option>
+                            <option value="liked">Most Liked</option>
+                            <option value="commented">Most Commented</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Blogs List -->
+                <div class="blogs-list" id="blogsList">
+                    <!-- Blog cards will be dynamically added here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Create Blog Modal -->
+    <div id="createBlogModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create New Blog</h3>
+                <button class="close-btn" onclick="closeCreateBlogModal()">&times;</button>
+            </div>
+            <form id="createBlogForm">
+                <div class="form-group">
+                    <label for="blogTitle">Title</label>
+                    <input type="text" id="blogTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="blogDestination">Destination</label>
+                    <select id="blogDestination" required>
+                        <option value="">Select Destination</option>
+                        <option value="europe">Europe</option>
+                        <option value="asia">Asia</option>
+                        <option value="americas">Americas</option>
+                        <option value="africa">Africa</option>
+                        <option value="oceania">Oceania</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="blogTags">Tags (comma-separated)</label>
+                    <input type="text" id="blogTags" placeholder="adventure, nature, food...">
+                </div>
+                <div class="form-group">
+                    <label for="blogThumbnail">Thumbnail Image</label>
+                    <input type="file" id="blogThumbnail" accept="image/*">
+                    <div id="thumbnailPreview" class="thumbnail-preview"></div>
+                </div>
+                <div class="form-group">
+                    <label>Content</label>
+                    <div id="blogEditor"></div>
+                </div>
+                <div class="modal-buttons">
+                    <button type="button" class="cancel-btn" onclick="closeCreateBlogModal()">Cancel</button>
+                    <button type="submit" class="create-btn">Publish Blog</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/travel-blogs.js"></script>
+</body>
+</html> 

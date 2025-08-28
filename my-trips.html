@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Trips - Pack & Meet</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .trips-container {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin: 20px;
+        }
+
+        .trips-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .trips-header h1 {
+            color: #2c3e50;
+            margin: 0;
+        }
+
+        .create-trip-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .create-trip-btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .tab-btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            background: #f5f6fa;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            background: #3498db;
+            color: white;
+        }
+
+        .trip-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+
+        .trip-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .trip-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .trip-status {
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+        }
+
+        .trip-status.upcoming {
+            background: #e1f5fe;
+            color: #0288d1;
+        }
+
+        .trip-status.completed {
+            background: #e8f5e9;
+            color: #43a047;
+        }
+
+        .trip-details {
+            margin-bottom: 1rem;
+        }
+
+        .trip-details p {
+            margin: 0.5rem 0;
+            color: #666;
+        }
+
+        .trip-details i {
+            width: 20px;
+            color: #3498db;
+        }
+
+        .trip-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .trip-actions button {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .view-trip-btn {
+            background: #3498db;
+            color: white;
+        }
+
+        .edit-trip-btn {
+            background: #f5f6fa;
+            color: #2c3e50;
+        }
+
+        .cancel-trip-btn {
+            background: #ffebee;
+            color: #e53935;
+        }
+
+        .trip-actions button:hover {
+            transform: translateY(-2px);
+        }
+
+        .no-trips-message {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+        }
+
+        .no-trips-message i {
+            font-size: 3rem;
+            color: #bdc3c7;
+            margin-bottom: 1rem;
+        }
+
+        .main-content {
+            width: 100%;
+            padding: 20px;
+        }
+
+        /* Logo styles */
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: #fff;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #3498db;
+            border-radius: 8px;
+        }
+
+        .text-logo {
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        .tagline {
+            font-size: 0.75rem;
+            color: #7f8c8d;
+            margin: 0;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <div class="logo">
+                        <span class="text-logo">P&M</span>
+                    </div>
+                    <div class="brand-text">
+                        <h2 class="logo-text">Pack & Meet</h2>
+                        <p class="tagline">Unpack the World And Meet New People</p>
+                    </div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="dashboard.html"><i class="fas fa-home"></i> Home</a>
+                    </li>
+                    <li>
+                        <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+                    </li>
+                    <li class="active">
+                        <a href="my-trips.html"><i class="fas fa-suitcase"></i> My Trips</a>
+                    </li>
+                    <li>
+                        <a href="travel-buddies.html"><i class="fas fa-users"></i> Travel Buddies</a>
+                    </li>
+                    <li>
+                        <a href="chat-rooms.html"><i class="fas fa-comments"></i> Chat Rooms</a>
+                    </li>
+                    <li>
+                        <a href="travel-blogs.html"><i class="fas fa-blog"></i> Travel Blogs</a>
+                    </li>
+                    <li>
+                        <a href="emergency.html"><i class="fas fa-ambulance"></i> Emergency</a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="index.html" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </aside>
+        <div class="main-content">
+            <div class="trips-container">
+                <div class="trips-header">
+                    <h1>My Trips</h1>
+                    <button class="create-trip-btn">
+                        <i class="fas fa-plus"></i> Create New Trip
+                    </button>
+                </div>
+
+                <div class="tabs">
+                    <button class="tab-btn" data-tab="upcoming">Upcoming</button>
+                    <button class="tab-btn" data-tab="ongoing">Ongoing</button>
+                    <button class="tab-btn" data-tab="completed">Completed</button>
+                </div>
+
+                <div id="trips-container">
+                    <!-- Trips will be dynamically loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+    
+    <!-- Load Firebase Config -->
+    <script src="js/firebase-config.js"></script>
+    
+    <!-- Load My Trips JavaScript -->
+    <script src="js/my-trips.js"></script>
+    
+    <script>
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        
+        // Check authentication state
+        firebase.auth().onAuthStateChanged(function(user) {
+            if (user) {
+                console.log("User is logged in:", user.displayName);
+                // Initialize the page after confirming user is logged in
+                initializePage();
+            } else {
+                console.log("No user is logged in");
+                // Redirect to login page if not authenticated
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+</body>
+</html> 
